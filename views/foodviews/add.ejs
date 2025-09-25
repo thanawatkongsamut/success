@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เพิ่มเมนูอาหาร</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            padding: 20px;
+        }
+
+        .form-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: slideInUp 0.6s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .form-header h2 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .form-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .required {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Kanit', sans-serif;
+            transition: all 0.3s ease;
+            background: #fff;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-control:hover {
+            border-color: #667eea;
+        }
+
+        select.form-control {
+            cursor: pointer;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            pointer-events: none;
+        }
+
+        .form-group.has-icon .form-control {
+            padding-right: 50px;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            background: #f8f9fa;
+            border: 2px dashed #dee2e6;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .file-input-wrapper:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .file-input-wrapper i {
+            font-size: 2rem;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .file-hint {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 8px;
+            display: block;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-family: 'Kanit', sans-serif;
+            min-width: 150px;
+            justify-content: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, #27ae60, #2ecc71);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: linear-gradient(45deg, #229954, #27ae60);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #95a5a6, #bdc3c7);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(45deg, #7f8c8d, #95a5a6);
+        }
+
+        .price-input-wrapper {
+            position: relative;
+        }
+
+        .price-currency {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #667eea;
+            font-weight: 600;
+            pointer-events: none;
+        }
+
+        .form-group.price-group .form-control {
+            padding-right: 50px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 10px;
+            }
+
+            .form-card {
+                padding: 25px;
+            }
+
+            .form-header h2 {
+                font-size: 2rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+
+        /* Loading Animation */
+        .btn.loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .btn.loading::after {
+            content: '';
+            width: 16px;
+            height: 16px;
+            margin-left: 8px;
+            border: 2px solid transparent;
+            border-top: 2px solid currentColor;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="form-card">
+            <div class="form-header">
+                <h2><i class="fas fa-utensils"></i> เพิ่มเมนูอาหาร</h2>
+                <p>กรอกข้อมูลเมนูอาหารใหม่ให้ครบถ้วน</p>
+            </div>
+
+            <form action="/food/add" method="POST" class="form" id="foodForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="food_name">
+                            <i class="fas fa-bowl-food"></i> ชื่ออาหาร 
+                            <span class="required">*</span>
+                        </label>
+                        <input type="text" id="food_name" name="food_name" class="form-control" required placeholder="กรอกชื่ออาหาร">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="type_id">
+                            <i class="fas fa-tags"></i> ประเภทอาหาร 
+                            <span class="required">*</span>
+                        </label>
+                        <select id="type_id" name="type_id" class="form-control" required>
+                            <option value="">-- เลือกประเภทอาหาร --</option>
+                            <option value="1">อาหารจานหลัก</option>
+                            <option value="2">อาหารว่าง</option>
+                            <option value="3">เครื่องดื่ม</option>
+                            <option value="4">ของหวาน</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group price-group">
+                        <label for="price">
+                            <i class="fas fa-money-bill-wave"></i> ราคา 
+                            <span class="required">*</span>
+                        </label>
+                        <div class="price-input-wrapper">
+                            <input type="number" id="price" name="price" class="form-control" step="0.01" min="0" required placeholder="0.00">
+                            <span class="price-currency">฿</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="description">
+                            <i class="fas fa-align-left"></i> รายละเอียด
+                        </label>
+                        <textarea id="description" name="description" class="form-control" placeholder="อธิบายรายละเอียดของอาหาร..."></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="ingredients">
+                            <i class="fas fa-list-ul"></i> ส่วนประกอบ
+                        </label>
+                        <textarea id="ingredients" name="ingredients" class="form-control" placeholder="ระบุส่วนประกอบของอาหาร..."></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>
+                            <i class="fas fa-image"></i> รูปภาพอาหาร
+                        </label>
+                        <div class="file-input-wrapper">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <div>คลิกเพื่ออัพโหลดรูปภาพ หรือลากไฟล์มาวางที่นี่</div>
+                            <input type="text" id="image_url" name="image_url" class="form-control" placeholder="หรือป้อนชื่อไฟล์ เช่น food-name.jpg" style="margin-top: 15px;">
+                            <small class="file-hint">วางรูปภาพในโฟลเดอร์ public/images/ | รองรับ JPG, PNG, WEBP</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-success" id="submitBtn">
+                        <i class="fas fa-save"></i> บันทึกข้อมูล
+                    </button>
+                    <a href="/food" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> กลับไปหน้าเมนู
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Form validation and enhancement
+        document.getElementById('foodForm').addEventListener('submit', function(e) {
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.classList.add('loading');
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> กำลังบันทึก...';
+        });
+
+        // Auto-resize textareas
+        document.querySelectorAll('textarea').forEach(textarea => {
+            textarea.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = (this.scrollHeight) + 'px';
+            });
+        });
+
+        // Enhanced file input
+        const fileInputWrapper = document.querySelector('.file-input-wrapper');
+        const imageUrlInput = document.getElementById('image_url');
+
+        fileInputWrapper.addEventListener('click', function() {
+            imageUrlInput.focus();
+        });
+
+        // Price input formatting
+        const priceInput = document.getElementById('price');
+        priceInput.addEventListener('blur', function() {
+            if (this.value) {
+                this.value = parseFloat(this.value).toFixed(2);
+            }
+        });
+
+        // Form field animations
+        document.querySelectorAll('.form-control').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('focused');
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.classList.remove('focused');
+            });
+        });
+    </script>
+</body>
+</html>

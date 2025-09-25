@@ -1,0 +1,1152 @@
+<%- include('../partials/header') %>
+
+<div class="modern-container">
+    <!-- Breadcrumb Navigation -->
+    <nav class="breadcrumb-nav">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a href="/type">
+                    <i class="fas fa-tags"></i>
+                    ประเภทอาหาร
+                </a>
+            </li>
+            <li class="breadcrumb-item active">
+                <i class="fas fa-plus"></i>
+                เพิ่มใหม่
+            </li>
+        </ol>
+    </nav>
+
+    <!-- Header Section -->
+    <div class="page-header-modern">
+        <div class="header-content">
+            <div class="header-icon">
+                <i class="fas fa-plus-circle"></i>
+            </div>
+            <div class="header-text">
+                <h1 class="page-title"><%= title %></h1>
+                <p class="page-description">เพิ่มประเภทอาหารใหม่เพื่อจัดหมวดหมู่เมนูของคุณ</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content-wrapper">
+        <div class="form-card">
+            <div class="form-header">
+                <div class="form-icon">
+                    <i class="fas fa-edit"></i>
+                </div>
+                <div class="form-title-section">
+                    <h2>ข้อมูลประเภทอาหาร</h2>
+                    <p>กรอกข้อมูลประเภทอาหารที่ต้องการเพิ่ม</p>
+                </div>
+            </div>
+
+            <form action="/type/add" method="POST" class="modern-form" id="addTypeForm">
+                <div class="form-body">
+                    <!-- Type Name Field -->
+                    <div class="form-group-modern">
+                        <div class="input-wrapper">
+                            <label for="type_name" class="input-label">
+                                <i class="fas fa-tag"></i>
+                                ชื่อประเภทอาหาร
+                                <span class="required-indicator">*</span>
+                            </label>
+                            <div class="input-container">
+                                <input type="text" 
+                                       id="type_name" 
+                                       name="type_name" 
+                                       class="form-input"
+                                       placeholder="เช่น อาหารไทย, อาหารจีน, เครื่องดื่ม"
+                                       required
+                                       autocomplete="off">
+                                <div class="input-focus-line"></div>
+                            </div>
+                            <div class="input-feedback" id="type_name_feedback"></div>
+                        </div>
+                    </div>
+
+                    <!-- Description Field -->
+                    <div class="form-group-modern">
+                        <div class="input-wrapper">
+                            <label for="description" class="input-label">
+                                <i class="fas fa-align-left"></i>
+                                รายละเอียด
+                                <span class="optional-indicator">(ไม่จำเป็น)</span>
+                            </label>
+                            <div class="textarea-container">
+                                <textarea id="description" 
+                                          name="description" 
+                                          class="form-textarea"
+                                          rows="4"
+                                          placeholder="อธิบายเพิ่มเติมเกี่ยวกับประเภทอาหารนี้..."
+                                          maxlength="500"></textarea>
+                                <div class="textarea-focus-line"></div>
+                                <div class="char-counter">
+                                    <span id="char-count">0</span>/500
+                                </div>
+                            </div>
+                            <div class="input-feedback" id="description_feedback"></div>
+                        </div>
+                    </div>
+
+                    <!-- Preview Section -->
+                    <div class="preview-section" style="display: none;">
+                        <h3 class="preview-title">
+                            <i class="fas fa-eye"></i>
+                            ตัวอย่าง
+                        </h3>
+                        <div class="preview-card">
+                            <div class="preview-type-badge">
+                                <span id="preview-name">ชื่อประเภทอาหาร</span>
+                            </div>
+                            <p class="preview-description" id="preview-desc">รายละเอียดประเภทอาหาร</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-footer">
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary btn-submit">
+                            <span class="btn-icon">
+                                <i class="fas fa-save"></i>
+                            </span>
+                            <span class="btn-text">บันทึกข้อมูล</span>
+                            <div class="btn-loading" style="display: none;">
+                                <i class="fas fa-spinner fa-spin"></i>
+                            </div>
+                        </button>
+                        
+                        <a href="/type" class="btn btn-secondary btn-cancel">
+                            <span class="btn-icon">
+                                <i class="fas fa-arrow-left"></i>
+                            </span>
+                            <span class="btn-text">กลับไปหน้ารายการ</span>
+                        </a>
+                    </div>
+                    
+                    <div class="form-help">
+                        <div class="help-item">
+                            <i class="fas fa-info-circle"></i>
+                            <span>กรอกข้อมูลที่มีเครื่องหมาย * ให้ครบถ้วน</span>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Suggestions Card -->
+        <div class="suggestions-card">
+            <div class="suggestions-header">
+                <h3>
+                    <i class="fas fa-lightbulb"></i>
+                    แนะนำประเภทอาหาร
+                </h3>
+                <p>คลิกเพื่อใช้ตัวอย่าง</p>
+            </div>
+            <div class="suggestions-grid">
+                <div class="suggestion-item" onclick="useSuggestion('อาหารไทย', 'อาหารพื้นเมืองไทยต้นตำรับ')">
+                    <div class="suggestion-icon">🇹🇭</div>
+                    <div class="suggestion-text">
+                        <strong>อาหารไทย</strong>
+                        <span>อาหารพื้นเมืองไทยต้นตำรับ</span>
+                    </div>
+                </div>
+                
+                <div class="suggestion-item" onclick="useSuggestion('อาหารจีน', 'อาหารจีนหลากหลายสไตล์')">
+                    <div class="suggestion-icon">🥢</div>
+                    <div class="suggestion-text">
+                        <strong>อาหารจีน</strong>
+                        <span>อาหารจีนหลากหลายสไตล์</span>
+                    </div>
+                </div>
+                
+                <div class="suggestion-item" onclick="useSuggestion('เครื่องดื่ม', 'น้ำผลไม้ กาแฟ ชา และเครื่องดื่มต่างๆ')">
+                    <div class="suggestion-icon">🥤</div>
+                    <div class="suggestion-text">
+                        <strong>เครื่องดื่ม</strong>
+                        <span>น้ำผลไม้ กาแฟ ชา และเครื่องดื่มต่างๆ</span>
+                    </div>
+                </div>
+                
+                <div class="suggestion-item" onclick="useSuggestion('ของหวาน', 'ขนมหวานและเบเกอรี่')">
+                    <div class="suggestion-icon">🍰</div>
+                    <div class="suggestion-text">
+                        <strong>ของหวาน</strong>
+                        <span>ขนมหวานและเบเกอรี่</span>
+                    </div>
+                </div>
+
+                <div class="suggestion-item" onclick="useSuggestion('อาหารฟาสต์ฟู้ด', 'อาหารจานด่วนและขนมขบเคี้ยว')">
+                    <div class="suggestion-icon">🍔</div>
+                    <div class="suggestion-text">
+                        <strong>อาหารฟาสต์ฟู้ด</strong>
+                        <span>อาหารจานด่วนและขนมขบเคี้ยว</span>
+                    </div>
+                </div>
+
+                <div class="suggestion-item" onclick="useSuggestion('อาหารเจ', 'อาหารเจและอาหารเพื่อสุขภาพ')">
+                    <div class="suggestion-icon">🥗</div>
+                    <div class="suggestion-text">
+                        <strong>อาหารเจ</strong>
+                        <span>อาหารเจและอาหารเพื่อสุขภาพ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Form validation and enhancement
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('addTypeForm');
+    const typeNameInput = document.getElementById('type_name');
+    const descriptionInput = document.getElementById('description');
+    const charCounter = document.getElementById('char-count');
+    const submitBtn = form.querySelector('.btn-submit');
+    const previewSection = document.querySelector('.preview-section');
+    const previewName = document.getElementById('preview-name');
+    const previewDesc = document.getElementById('preview-desc');
+
+    // Character counter for description
+    descriptionInput.addEventListener('input', function() {
+        const length = this.value.length;
+        charCounter.textContent = length;
+        
+        if (length > 450) {
+            charCounter.style.color = '#dc3545';
+        } else if (length > 400) {
+            charCounter.style.color = '#ffc107';
+        } else {
+            charCounter.style.color = '#6c757d';
+        }
+    });
+
+    // Real-time preview
+    function updatePreview() {
+        const typeName = typeNameInput.value.trim();
+        const description = descriptionInput.value.trim();
+
+        if (typeName) {
+            previewSection.style.display = 'block';
+            previewName.textContent = typeName;
+            previewDesc.textContent = description || 'ไม่มีรายละเอียด';
+            previewDesc.style.fontStyle = description ? 'normal' : 'italic';
+            previewDesc.style.color = description ? '#6c757d' : '#adb5bd';
+        } else {
+            previewSection.style.display = 'none';
+        }
+    }
+
+    typeNameInput.addEventListener('input', updatePreview);
+    descriptionInput.addEventListener('input', updatePreview);
+
+    // Form validation
+    function validateField(field, feedback, rules) {
+        const value = field.value.trim();
+        let isValid = true;
+        let message = '';
+
+        for (const rule of rules) {
+            if (!rule.test(value)) {
+                isValid = false;
+                message = rule.message;
+                break;
+            }
+        }
+
+        feedback.textContent = message;
+        feedback.className = `input-feedback ${isValid ? 'success' : 'error'}`;
+        field.className = `form-input ${isValid ? 'valid' : 'invalid'}`;
+
+        return isValid;
+    }
+
+    // Validation rules
+    const typeNameRules = [
+        { test: (v) => v.length > 0, message: 'กรุณากรอกชื่อประเภทอาหาร' },
+        { test: (v) => v.length >= 2, message: 'ชื่อประเภทอาหารต้องมีอย่างน้อย 2 ตัวอักษร' },
+        { test: (v) => v.length <= 50, message: 'ชื่อประเภทอาหารต้องไม่เกิน 50 ตัวอักษร' }
+    ];
+
+    const descriptionRules = [
+        { test: (v) => v.length <= 500, message: 'รายละเอียดต้องไม่เกิน 500 ตัวอักษร' }
+    ];
+
+    // Real-time validation
+    typeNameInput.addEventListener('blur', function() {
+        validateField(this, document.getElementById('type_name_feedback'), typeNameRules);
+    });
+
+    descriptionInput.addEventListener('blur', function() {
+        validateField(this, document.getElementById('description_feedback'), descriptionRules);
+    });
+
+    // Form submission
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const isTypeNameValid = validateField(typeNameInput, document.getElementById('type_name_feedback'), typeNameRules);
+        const isDescriptionValid = validateField(descriptionInput, document.getElementById('description_feedback'), descriptionRules);
+
+        if (isTypeNameValid && isDescriptionValid) {
+            // Show loading state
+            submitBtn.disabled = true;
+            submitBtn.querySelector('.btn-text').style.display = 'none';
+            submitBtn.querySelector('.btn-loading').style.display = 'inline-block';
+
+            // Submit form
+            setTimeout(() => {
+                this.submit();
+            }, 500);
+        } else {
+            // Scroll to first error
+            const firstError = form.querySelector('.form-input.invalid');
+            if (firstError) {
+                firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                firstError.focus();
+            }
+        }
+    });
+
+    // Input focus effects
+    document.querySelectorAll('.form-input, .form-textarea').forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.classList.add('focused');
+        });
+
+        input.addEventListener('blur', function() {
+            this.parentElement.classList.remove('focused');
+        });
+    });
+});
+
+// Suggestion functionality
+function useSuggestion(name, description) {
+    document.getElementById('type_name').value = name;
+    document.getElementById('description').value = description;
+    
+    // Update character counter
+    document.getElementById('char-count').textContent = description.length;
+    
+    // Update preview
+    document.getElementById('preview-name').textContent = name;
+    document.getElementById('preview-desc').textContent = description;
+    document.querySelector('.preview-section').style.display = 'block';
+    
+    // Add animation effect
+    const suggestionItems = document.querySelectorAll('.suggestion-item');
+    suggestionItems.forEach(item => {
+        if (item.textContent.includes(name)) {
+            item.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                item.style.transform = 'scale(1)';
+            }, 150);
+        }
+    });
+    
+    // Focus on type name input for further editing
+    document.getElementById('type_name').focus();
+}
+
+// Auto-save to localStorage (optional)
+function autoSave() {
+    const formData = {
+        type_name: document.getElementById('type_name').value,
+        description: document.getElementById('description').value
+    };
+    
+    // Note: In actual implementation, you might want to use a different storage method
+    // since localStorage is not available in Claude artifacts
+    console.log('Auto-save data:', formData);
+}
+
+// Auto-save every 30 seconds
+setInterval(autoSave, 30000);
+
+// Clear form function
+function clearForm() {
+    if (confirm('คุณต้องการล้างข้อมูลทั้งหมดหรือไม่?')) {
+        document.getElementById('addTypeForm').reset();
+        document.getElementById('char-count').textContent = '0';
+        document.querySelector('.preview-section').style.display = 'none';
+        
+        // Reset validation states
+        document.querySelectorAll('.form-input, .form-textarea').forEach(input => {
+            input.className = input.className.replace(/\s*(valid|invalid)/g, '');
+        });
+        
+        document.querySelectorAll('.input-feedback').forEach(feedback => {
+            feedback.textContent = '';
+            feedback.className = 'input-feedback';
+        });
+    }
+}
+</script>
+
+<style>
+.modern-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Breadcrumb */
+.breadcrumb-nav {
+    margin-bottom: 20px;
+}
+
+.breadcrumb {
+    display: flex;
+    list-style: none;
+    padding: 12px 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    margin: 0;
+}
+
+.breadcrumb-item {
+    display: flex;
+    align-items: center;
+}
+
+.breadcrumb-item:not(:last-child)::after {
+    content: '>';
+    margin: 0 12px;
+    color: #6c757d;
+}
+
+.breadcrumb-item a {
+    color: #667eea;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.breadcrumb-item a:hover {
+    background: #f0f4ff;
+}
+
+.breadcrumb-item.active {
+    color: #6c757d;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Page Header */
+.page-header-modern {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 20px;
+    padding: 40px;
+    color: white;
+    margin-bottom: 30px;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.header-icon {
+    width: 80px;
+    height: 80px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+}
+
+.page-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.page-description {
+    font-size: 1.1rem;
+    margin: 8px 0 0 0;
+    opacity: 0.9;
+}
+
+/* Content Wrapper */
+.content-wrapper {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+}
+
+/* Form Card */
+.form-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+.form-header {
+    background: #f8f9fa;
+    padding: 30px;
+    border-bottom: 1px solid #e9ecef;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.form-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+}
+
+.form-title-section h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+    color: #2d3748;
+}
+
+.form-title-section p {
+    margin: 4px 0 0 0;
+    color: #6c757d;
+}
+
+.form-body {
+    padding: 40px;
+}
+
+/* Form Groups */
+.form-group-modern {
+    margin-bottom: 32px;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+}
+
+.required-indicator {
+    color: #dc3545;
+    font-weight: 700;
+}
+
+.optional-indicator {
+    color: #6c757d;
+    font-weight: 400;
+    font-size: 0.85rem;
+}
+
+.input-container {
+    position: relative;
+}
+
+.form-input {
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: #fafafa;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #667eea;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-input.valid {
+    border-color: #28a745;
+    background: #f8fff9;
+}
+
+.form-input.invalid {
+    border-color: #dc3545;
+    background: #fff8f8;
+}
+
+.input-focus-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #667eea;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.input-container.focused .input-focus-line {
+    transform: scaleX(1);
+}
+
+.textarea-container {
+    position: relative;
+}
+
+.form-textarea {
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    font-size: 16px;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 120px;
+    transition: all 0.3s ease;
+    background: #fafafa;
+}
+
+.form-textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.textarea-focus-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #667eea;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.textarea-container.focused .textarea-focus-line {
+    transform: scaleX(1);
+}
+
+.char-counter {
+    position: absolute;
+    bottom: 12px;
+    right: 16px;
+    font-size: 0.875rem;
+    color: #6c757d;
+    background: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.input-feedback {
+    margin-top: 8px;
+    font-size: 0.875rem;
+    min-height: 20px;
+}
+
+.input-feedback.error {
+    color: #dc3545;
+}
+
+.input-feedback.success {
+    color: #28a745;
+}
+
+/* Preview Section */
+.preview-section {
+    margin-top: 32px;
+    padding: 24px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    border: 1px solid #e9ecef;
+}
+
+.preview-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #2d3748;
+}
+
+.preview-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.preview-type-badge {
+    display: inline-block;
+    background: #e3f2fd;
+    color: #1976d2;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.preview-description {
+    margin: 0;
+    color: #6c757d;
+    line-height: 1.5;
+}
+
+/* Form Footer */
+.form-footer {
+    padding: 30px 40px;
+    background: #f8f9fa;
+    border-top: 1px solid #e9ecef;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.btn-loading {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.form-help {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+.help-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Suggestions Card */
+.suggestions-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    padding: 30px;
+    height: fit-content;
+    position: sticky;
+    top: 20px;
+}
+
+.suggestions-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0 0 8px 0;
+    color: #2d3748;
+}
+
+.suggestions-header p {
+    margin: 0 0 24px 0;
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+.suggestions-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.suggestion-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.suggestion-item:hover {
+    border-color: #667eea;
+    background: #f8f9ff;
+    transform: translateY(-1px);
+}
+
+.suggestion-icon {
+    font-size: 24px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.suggestion-text {
+    flex: 1;
+}
+
+.suggestion-text strong {
+    display: block;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 4px;
+}
+
+.suggestion-text span {
+    font-size: 0.875rem;
+    color: #6c757d;
+    line-height: 1.4;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .content-wrapper {
+        grid-template-columns: 1fr;
+    }
+    
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+    }
+    
+    .page-title {
+        font-size: 2rem;
+    }
+    
+    .form-body, .form-footer {
+        padding: 24px;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .suggestions-card {
+        position: static;
+        order: -1;
+    }
+    
+    .modern-container {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .breadcrumb {
+        padding: 8px 12px;
+    }
+    
+    .page-header-modern {
+        padding: 24px;
+    }
+    
+    .header-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 24px;
+    }
+    
+    .page-title {
+        font-size: 1.75rem;
+    }
+    
+    .form-header {
+        padding: 20px;
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+    }
+    
+    .form-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+    
+    .suggestions-grid {
+        gap: 8px;
+    }
+    
+    .suggestion-item {
+        padding: 12px;
+    }
+    
+    .suggestion-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 20px;
+    }
+}
+
+/* Animation Keyframes */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Apply animations */
+.form-card {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.suggestions-card {
+    animation: slideInRight 0.6s ease-out 0.2s both;
+}
+
+.suggestion-item {
+    animation: fadeInUp 0.4s ease-out;
+}
+
+.suggestion-item:nth-child(1) { animation-delay: 0.1s; }
+.suggestion-item:nth-child(2) { animation-delay: 0.2s; }
+.suggestion-item:nth-child(3) { animation-delay: 0.3s; }
+.suggestion-item:nth-child(4) { animation-delay: 0.4s; }
+.suggestion-item:nth-child(5) { animation-delay: 0.5s; }
+.suggestion-item:nth-child(6) { animation-delay: 0.6s; }
+
+.preview-section {
+    animation: scaleIn 0.4s ease-out;
+}
+
+/* Focus and interaction states */
+.form-input:focus + .input-focus-line,
+.form-textarea:focus + .textarea-focus-line {
+    animation: focusLine 0.3s ease-out;
+}
+
+@keyframes focusLine {
+    0% { transform: scaleX(0); }
+    100% { transform: scaleX(1); }
+}
+
+/* Button hover effects */
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+/* Success states */
+.form-input.valid {
+    animation: validPulse 0.6s ease-out;
+}
+
+@keyframes validPulse {
+    0% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(40, 167, 69, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0); }
+}
+
+/* Error states */
+.form-input.invalid {
+    animation: errorShake 0.6s ease-out;
+}
+
+@keyframes errorShake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+/* Loading animation for submit button */
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.btn-loading .fa-spinner {
+    animation: spin 1s linear infinite;
+}
+
+/* Suggestion click effect */
+.suggestion-item.clicked {
+    animation: suggestionClick 0.3s ease-out;
+}
+
+@keyframes suggestionClick {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+/* Smooth transitions for all interactive elements */
+* {
+    transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Custom scrollbar for textarea */
+.form-textarea::-webkit-scrollbar {
+    width: 8px;
+}
+
+.form-textarea::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.form-textarea::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 10px;
+}
+
+.form-textarea::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Accessibility improvements */
+.form-input:focus,
+.form-textarea:focus,
+.btn:focus {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .form-input,
+    .form-textarea {
+        border-width: 3px;
+    }
+    
+    .btn {
+        border: 2px solid currentColor;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Print styles */
+@media print {
+    .suggestions-card,
+    .form-footer {
+        display: none;
+    }
+    
+    .form-card {
+        box-shadow: none;
+        border: 1px solid #000;
+    }
+    
+    .page-header-modern {
+        background: none;
+        color: #000;
+        border: 1px solid #000;
+    }
+}

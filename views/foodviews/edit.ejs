@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แก้ไขเมนูอาหาร</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header Section */
+        .page-header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px 40px;
+            margin-bottom: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideInDown 0.6s ease-out;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-icon {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .header-title h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 5px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: #667eea;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .breadcrumb a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        /* Main Content Layout */
+        .content-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            animation: slideInUp 0.6s ease-out 0.2s both;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Form Panel */
+        .form-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+        }
+
+        .form-panel-header {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px 35px;
+            position: relative;
+        }
+
+        .form-panel-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="white" opacity="0.1"/><circle cx="80" cy="30" r="1.5" fill="white" opacity="0.1"/><circle cx="40" cy="70" r="1" fill="white" opacity="0.1"/><circle cx="90" cy="80" r="2.5" fill="white" opacity="0.1"/></svg>');
+        }
+
+        .form-panel-header h3 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-panel-header p {
+            opacity: 0.9;
+            font-size: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-content {
+            padding: 40px 35px;
+        }
+
+        /* Form Grid System */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .form-row.single {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .form-label i {
+            color: #667eea;
+            width: 16px;
+        }
+
+        .required-indicator {
+            color: #e74c3c;
+            font-weight: 700;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e8ecf0;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Kanit', sans-serif;
+            transition: all 0.3s ease;
+            background: #fff;
+            position: relative;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .form-input:hover:not(:focus) {
+            border-color: #c5d0e6;
+        }
+
+        select.form-input {
+            cursor: pointer;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23667eea' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 20px;
+            appearance: none;
+        }
+
+        textarea.form-input {
+            resize: vertical;
+            min-height: 120px;
+            line-height: 1.6;
+        }
+
+        .price-input-container {
+            position: relative;
+        }
+
+        .price-symbol {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #667eea;
+            font-weight: 700;
+            font-size: 1.1rem;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .price-input-container .form-input {
+            padding-right: 45px;
+        }
+
+        /* Image Upload Area */
+        .image-upload-area {
+            border: 3px dashed #d1d5db;
+            border-radius: 16px;
+            padding: 40px 20px;
+            text-align: center;
+            background: linear-gradient(45deg, #f8fafc, #f1f5f9);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-upload-area:hover {
+            border-color: #667eea;
+            background: linear-gradient(45deg, #f0f4ff, #e6efff);
+        }
+
+        .image-upload-area::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.05) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .image-upload-area:hover::before {
+            opacity: 1;
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .upload-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .upload-hint {
+            font-size: 0.9rem;
+            color: #6b7280;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Action Buttons */
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid #e5e7eb;
+            flex-wrap: wrap;
+        }
+
+        /* Preview Panel */
+        .preview-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+            overflow: hidden;
+        }
+
+        .preview-header {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            padding: 20px 25px;
+            text-align: center;
+        }
+
+        .preview-header h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .preview-body {
+            padding: 25px;
+        }
+
+        .preview-image-container {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(45deg, #f3f4f6, #e5e7eb);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            overflow: hidden;
+            border: 2px solid #e5e7eb;
+        }
+
+        .preview-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .preview-placeholder {
+            text-align: center;
+            color: #9ca3af;
+        }
+
+        .preview-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .preview-info-grid {
+            display: grid;
+            gap: 15px;
+        }
+
+        .preview-info-item {
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            padding: 18px;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .preview-info-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .preview-info-value {
+            font-size: 1rem;
+            color: #374151;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .preview-price {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-radius: 16px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .preview-price::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+        }
+
+        /* Button Styles */
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            font-family: 'Kanit', sans-serif;
+            min-width: 160px;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.4s ease;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #6b7280, #4b5563);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #667eea;
+            color: #667eea;
+        }
+
+        .btn-outline:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Loading State */
+        .btn.loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .btn.loading::after {
+            content: '';
+            width: 16px;
+            height: 16px;
+            margin-left: 10px;
+            border: 2px solid transparent;
+            border-top: 2px solid currentColor;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .content-layout {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .preview-panel {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 15px;
+            }
+
+            .page-header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+                padding: 25px;
+            }
+
+            .header-left {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .header-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .form-content {
+                padding: 25px 20px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 280px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header {
+                padding: 20px 15px;
+            }
+
+            .form-panel-header {
+                padding: 20px;
+            }
+
+            .preview-body {
+                padding: 20px;
+            }
+
+            .header-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="header-left">
+                <div class="header-icon">
+                    <i class="fas fa-edit"></i>
+                </div>
+                <div class="header-title">
+                    <h2>แก้ไขเมนูอาหาร</h2>
+                    <div class="breadcrumb">
+                        <a href="/">หน้าหลัก</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <a href="/food">รายการอาหาร</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <span>แก้ไขข้อมูล</span>
+                    </div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a href="/food/1" class="btn btn-outline">
+                    <i class="fas fa-eye"></i> ดูรายละเอียด
+                </a>
+                <a href="/food" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> กลับไปรายการ
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Content Layout -->
+        <div class="content-layout">
+            <!-- Form Panel -->
+            <div class="form-panel">
+                <div class="form-panel-header">
+                    <h3><i class="fas fa-utensils"></i> ข้อมูลเมนูอาหาร</h3>
+                    <p>แก้ไขข้อมูลเมนูอาหารให้ถูกต้องและครบถ้วน</p>
+                </div>
+
+                <div class="form-content">
+                    <form action="/food/1/edit" method="POST" id="editForm">
+                        <!-- Basic Information -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-bowl-food"></i>
+                                    ชื่อเมนูอาหาร
+                                    <span class="required-indicator">*</span>
+                                </label>
+                                <input type="text" id="food_name" name="food_name" class="form-input" 
+                                       value="ผัดไทยกุ้งสด" required placeholder="กรอกชื่อเมนูอาหาร">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-tags"></i>
+                                    ประเภทอาหาร
+                                    <span class="required-indicator">*</span>
+                                </label>
+                                <select id="type_id" name="type_id" class="form-input" required>
+                                    <option value="">-- เลือกประเภทอาหาร --</option>
+                                    <option value="1" selected>อาหารจานหลัก</option>
+                                    <option value="2">อาหารว่าง</option>
+                                    <option value="3">เครื่องดื่ม</option>
+                                    <option value="4">ของหวาน</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Price -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                    ราคา (บาท)
+                                    <span class="required-indicator">*</span>
+                                </label>
+                                <div class="price-input-container">
+                                    <input type="number" id="price" name="price" class="form-input" 
+                                           step="0.01" min="0" value="120.00" required placeholder="0.00">
+                                    <span class="price-symbol">฿</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-clock"></i>
+                                    เวลาเตรียม (นาที)
+                                </label>
+                                <input type="number" id="prep_time" name="prep_time" class="form-input" 
+                                       min="1" value="25" placeholder="เช่น 30">
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="form-row single">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-align-left"></i>
+                                    รายละเอียดอาหาร
+                                </label>
+                                <textarea id="description" name="description" class="form-input" 
+                                          placeholder="อธิบายรายละเอียดของอาหาร รสชาติ และความพิเศษ...">ผัดไทยแท้รสชาติดั้งเดิม ใช้กุ้งสดใหญ่ เส้นจันทร์อ่อนนุ่ม ปรุงรสด้วยน้ำปลาแท้และน้ำตาลปึก เสิร์ฟพร้อมผักสดและมะนาว รสชาติหวานเปรื้อยที่ลงตัวสุดๆ</textarea>
+                            </div>
+                        </div>
+
+                        <!-- Ingredients -->
+                        <div class="form-row single">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-list-ul"></i>
+                                    ส่วนประกอบ
+                                </label>
+                                <textarea id="ingredients" name="ingredients" class="form-input" 
+                                          placeholder="ระบุส่วนประกอบของอาหาร คั่นด้วยเครื่องหมายจุลภาค...">เส้นจันทร์, กุ้งสด, ไข่ไก่, เต้าหู้, ถั่วงอก, กุยช่าย, น้ำปลา, น้ำตาลปึก, มะขามเปียก, พริกป่น, ถั่วลิสง, หอมแดง, มะนาว, ผักสด</textarea>
+                            </div>
+                        </div>
+
+                        <!-- Image Upload -->
+                        <div class="form-row single">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-image"></i>
+                                    รูปภาพอาหาร
+                                </label>
+                                <div class="image-upload-area" onclick="document.getElementById('image_url').focus()">
+                                    <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                                    <div class="upload-text">คลิกเพื่ออัพโหลดรูปภาพใหม่</div>
+                                    <div class="upload-hint">หรือป้อนชื่อไฟล์รูปภาพ</div>
+                                </div>
+                                <input type="text" id="image_url" name="image_url" class="form-input" 
+                                       value="padthai-goong.jpg" 
+                                       placeholder="เช่น food-image.jpg" style="margin-top: 15px;">
+                                <small style="color: #6b7280; font-size: 0.85rem; margin-top: 5px; display: block;">
+                                    <i class="fas fa-info-circle"></i> วางรูปภาพในโฟลเดอร์ public/images/ | รองรับไฟล์ JPG, PNG, WEBP
+                                </small>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-success" id="saveBtn">
+                                <i class="fas fa-save"></i>
+                                บันทึกการแก้ไข
+                            </button>
+                            <a href="/food" class="btn btn-secondary">
+                                <i class="fas fa-times"></i>
+                                ยกเลิก
+                            </a>
+                            <button type="button" class="btn btn-primary" onclick="resetForm()">
+                                <i class="fas fa-undo"></i>
+                                รีเซ็ต
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Preview Panel -->
+            <div class="preview-panel">
+                <div class="preview-header">
+                    <h3><i class="fas fa-eye"></i> ตัวอย่างการแสดงผล</h3>
+                    <p>ดูตัวอย่างเมนูอาหารที่แก้ไขแล้ว</p>
+                </div>
+
+                <div class="preview-body">
+                    <div class="preview-image-container" id="previewImageContainer">
+                        <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=300&h=220&fit=crop" 
+                             alt="ตัวอย่างอาหาร" id="previewImage">
+                    </div>
+
+                    <div class="preview-info-grid">
+                        <div class="preview-info-item">
+                            <div class="preview-info-label">ชื่อเมนู</div>
+                            <div class="preview-info-value" id="previewName">ผัดไทยกุ้งสด</div>
+                        </div>
+
+                        <div class="preview-info-item">
+                            <div class="preview-info-label">ประเภท</div>
+                            <div class="preview-info-value" id="previewType">อาหารจานหลัก</div>
+                        </div>
+
+                        <div class="preview-info-item">
+                            <div class="preview-info-label">เวลาเตรียม</div>
+                            <div class="preview-info-value" id="previewTime">25 นาที</div>
+                        </div>
+
+                        <div class="preview-info-item">
+                            <div class="preview-info-label">รายละเอียด</div>
+                            <div class="preview-info-value" id="previewDesc">ผัดไทยแท้รสชาติดั้งเดิม...</div>
+                        </div>
+                    </div>
+
+                    <div class="preview-price" id="previewPrice">
+                        <i class="fas fa-tag"></i> ฿120.00
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Real-time preview updates
+        function updatePreview() {
+            const nameInput = document.getElementById('food_name');
+            const typeSelect = document.getElementById('type_id');
+            const priceInput = document.getElementById('price');
+            const timeInput = document.getElementById('prep_time');
+            const descInput = document.getElementById('description');
+
+            document.getElementById('previewName').textContent = nameInput.value || 'ชื่อเมนูอาหาร';
+            
+            const selectedOption = typeSelect.options[typeSelect.selectedIndex];
+            document.getElementById('previewType').textContent = selectedOption.text !== '-- เลือกประเภทอาหาร --' ? selectedOption.text : 'ประเภทอาหาร';
+            
+            const price = parseFloat(priceInput.value) || 0;
+            document.getElementById('previewPrice').innerHTML = `<i class="fas fa-tag"></i> ฿${price.toFixed(2)}`;
+            
+            const time = parseInt(timeInput.value) || 0;
+            document.getElementById('previewTime').textContent = time > 0 ? `${time} นาที` : 'ไม่ระบุ';
+            
+            let desc = descInput.value;
+            if (desc.length > 60) desc = desc.substring(0, 60) + '...';
+            document.getElementById('previewDesc').textContent = desc || 'รายละเอียดอาหาร';
+        }
+
+        // Add event listeners for real-time updates
+        document.getElementById('food_name').addEventListener('input', updatePreview);
+        document.getElementById('type_id').addEventListener('change', updatePreview);
+        document.getElementById('price').addEventListener('input', updatePreview);
+        document.getElementById('prep_time').addEventListener('input', updatePreview);
+        document.getElementById('description').addEventListener('input', updatePreview);
+
+        // Form submission with loading state
+        document.getElementById('editForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const saveBtn = document.getElementById('saveBtn');
+            saveBtn.classList.add('loading');
+            saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> กำลังบันทึก...';
+            
+            // Simulate form submission
+            setTimeout(() => {
+                alert('บันทึกการแก้ไขเรียบร้อยแล้ว!');
+                saveBtn.classList.remove('loading');
+                saveBtn.innerHTML = '<i class="fas fa-save"></i> บันทึกการแก้ไข';
+            }, 2000);
+        });
+
+        // Reset form function
+        function resetForm() {
+            if (confirm('คุณต้องการรีเซ็ตข้อมูลทั้งหมดหรือไม่?')) {
+                document.getElementById('editForm').reset();
+                // Reset to original values
+                document.getElementById('food_name').value = 'ผัดไทยกุ้งสด';
+                document.getElementById('type_id').value = '1';
+                document.getElementById('price').value = '120.00';
+                document.getElementById('prep_time').value = '25';
+                document.getElementById('description').value = 'ผัดไทยแท้รสชาติดั้งเดิม ใช้กุ้งสดใหญ่ เส้นจันทร์อ่อนนุ่ม ปรุงรสด้วยน้ำปลาแท้และน้ำตาลปึก เสิร์ฟพร้อมผักสดและมะนาว รสชาติหวานเปรื้อยที่ลงตัวสุดๆ';
+                document.getElementById('ingredients').value = 'เส้นจันทร์, กุ้งสด, ไข่ไก่, เต้าหู้, ถั่วงอก, กุยช่าย, น้ำปลา, น้ำตาลปึก, มะขามเปียก, พริกป่น, ถั่วลิสง, หอมแดง, มะนาว, ผักสด';
+                document.getElementById('image_url').value = 'padthai-goong.jpg';
+                updatePreview();
+            }
+        }
+
+        // Auto-resize textareas
+        function autoResizeTextarea(textarea) {
+            textarea.style.height = 'auto';
+            textarea.style.height = (textarea.scrollHeight) + 'px';
+        }
+
+        document.querySelectorAll('textarea').forEach(textarea => {
+            textarea.addEventListener('input', function() {
+                autoResizeTextarea(this);
+            });
+            // Initial resize
+            autoResizeTextarea(textarea);
+        });
+
+        // Price input formatting
+        document.getElementById('price').addEventListener('blur', function() {
+            if (this.value && !isNaN(this.value)) {
+                this.value = parseFloat(this.value).toFixed(2);
+                updatePreview();
+            }
+        });
+
+        // Image preview functionality
+        document.getElementById('image_url').addEventListener('input', function() {
+            const imageUrl = this.value.trim();
+            const previewImg = document.getElementById('previewImage');
+            const previewContainer = document.getElementById('previewImageContainer');
+            
+            if (imageUrl) {
+                // Try to load the image
+                const img = new Image();
+                img.onload = function() {
+                    previewImg.src = `/images/${imageUrl}`;
+                    previewImg.style.display = 'block';
+                };
+                img.onerror = function() {
+                    // If image fails to load, show placeholder
+                    previewContainer.innerHTML = `
+                        <div class="preview-placeholder">
+                            <i class="fas fa-image"></i>
+                            <div>ไม่พบรูปภาพ</div>
+                        </div>
+                    `;
+                };
+                img.src = `/images/${imageUrl}`;
+            } else {
+                previewContainer.innerHTML = `
+                    <div class="preview-placeholder">
+                        <i class="fas fa-image"></i>
+                        <div>ตัวอย่างรูปภาพ</div>
+                    </div>
+                `;
+            }
+        });
+
+        // Form validation
+        function validateForm() {
+            const requiredFields = ['food_name', 'type_id', 'price'];
+            let isValid = true;
+            
+            requiredFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                const value = field.value.trim();
+                
+                if (!value || (fieldId === 'type_id' && value === '')) {
+                    field.style.borderColor = '#ef4444';
+                    isValid = false;
+                } else {
+                    field.style.borderColor = '#10b981';
+                }
+            });
+            
+            return isValid;
+        }
+
+        // Add validation on form submission
+        document.getElementById('editForm').addEventListener('submit', function(e) {
+            if (!validateForm()) {
+                e.preventDefault();
+                alert('กรุณากรอกข้อมูลที่จำเป็นให้ครบถ้วน');
+                return false;
+            }
+        });
+
+        // Enhanced input interactions
+        document.querySelectorAll('.form-input').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('focused');
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.classList.remove('focused');
+                
+                // Validate individual field
+                if (this.hasAttribute('required') && !this.value.trim()) {
+                    this.style.borderColor = '#ef4444';
+                } else if (this.value.trim()) {
+                    this.style.borderColor = '#10b981';
+                } else {
+                    this.style.borderColor = '#e8ecf0';
+                }
+            });
+        });
+
+        // Initialize preview on page load
+        updatePreview();
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Ctrl+S to save
+            if (e.ctrlKey && e.key === 's') {
+                e.preventDefault();
+                document.getElementById('editForm').dispatchEvent(new Event('submit'));
+            }
+            
+            // Ctrl+R to reset
+            if (e.ctrlKey && e.key === 'r') {
+                e.preventDefault();
+                resetForm();
+            }
+        });
+
+        // Show keyboard shortcuts hint
+        console.log('💡 แป้นพิมพ์ลัด: Ctrl+S = บันทึก, Ctrl+R = รีเซ็ต');
+    </script>
+</body>
+</html>

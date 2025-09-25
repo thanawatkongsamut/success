@@ -1,0 +1,722 @@
+<%- include('../partials/header') %>
+
+<div class="container-fluid">
+    <!-- Header Section -->
+    <div class="page-header-modern">
+        <div class="header-content">
+            <div class="title-section">
+                <h1 class="page-title">
+                    <i class="fas fa-utensils"></i>
+                    <%= title %>
+                </h1>
+                <p class="page-subtitle">จัดการเมนูอาหารของคุณ</p>
+            </div>
+            <div class="header-actions">
+                <a href="/food/add" class="btn btn-primary btn-add">
+                    <i class="fas fa-plus"></i>
+                    <span>เพิ่มอาหารใหม่</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search and Filter Section -->
+    <div class="search-filter-section">
+        <div class="search-container-modern">
+            <form action="/food/search" method="GET" class="search-form-modern">
+                <div class="search-input-group">
+                    <div class="input-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <input type="text" 
+                           name="search" 
+                           placeholder="ค้นหาชื่ออาหาร, ประเภท, หรือรายละเอียด..." 
+                           value="<%= typeof searchTerm !== 'undefined' ? searchTerm : '' %>" 
+                           class="search-input-modern">
+                    <button type="submit" class="btn-search">
+                        ค้นหา
+                    </button>
+                </div>
+            </form>
+            
+            <% if (typeof searchTerm !== 'undefined') { %>
+                <div class="search-results-info">
+                    <div class="result-text">
+                        <i class="fas fa-filter"></i>
+                        พบ <strong><%= foods.length %></strong> รายการ สำหรับ "<strong><%= searchTerm %></strong>"
+                    </div>
+                    <a href="/food" class="btn-clear-search">
+                        <i class="fas fa-times"></i>
+                        แสดงทั้งหมด
+                    </a>
+                </div>
+            <% } %>
+        </div>
+    </div>
+
+    <!-- Content Section -->
+    <div class="content-section">
+        <% if (typeof foods !== 'undefined' && foods.length > 0) { %>
+            
+            <!-- Statistics Card -->
+            <div class="stats-card">
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3><%= foods.length %></h3>
+                        <p>รายการอาหาร</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Food Grid Layout -->
+            <div class="food-grid">
+                <% foods.forEach(food => { %>
+                    <div class="food-card">
+                        <div class="food-image-container">
+                            <img src="/images/<%= food.image_url %>" 
+                                 alt="<%= food.food_name %>" 
+                                 class="food-image"
+                                 loading="lazy">
+                            <div class="image-overlay">
+                                <div class="overlay-actions">
+                                    <a href="/food/<%= food.id %>/edit" 
+                                       class="overlay-btn edit-btn" 
+                                       title="แก้ไข">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <form action="/food/<%= food.id %>/delete" 
+                                          method="POST" 
+                                          style="display:inline;" 
+                                          onsubmit="return confirm('คุณต้องการลบอาหารนี้หรือไม่?')">
+                                        <button type="submit" 
+                                                class="overlay-btn delete-btn" 
+                                                title="ลบ">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="food-content">
+                            <div class="food-header">
+                                <h3 class="food-name"><%= food.food_name %></h3>
+                                <span class="food-type"><%= food.type_name %></span>
+                            </div>
+                            
+                            <p class="food-description"><%= food.description %></p>
+                            
+                            <div class="food-footer">
+                                <div class="food-price">
+                                    <span class="currency">฿</span>
+                                    <span class="amount"><%= food.price %></span>
+                                </div>
+                                <div class="card-actions">
+                                    <a href="/food/<%= food.id %>/edit" 
+                                       class="btn btn-outline btn-small">
+                                        <i class="fas fa-edit"></i>
+                                        แก้ไข
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+
+            <!-- Alternative: Table Layout Toggle -->
+            <div class="layout-toggle">
+                <button onclick="toggleLayout()" class="btn btn-secondary">
+                    <i class="fas fa-table"></i>
+                    สลับเป็นแสดงแบบตาราง
+                </button>
+            </div>
+
+            <!-- Table Layout (Hidden by default) -->
+            <div class="table-layout" style="display: none;">
+                <div class="table-responsive">
+                    <table class="table-modern">
+                        <thead>
+                            <tr>
+                                <th width="80">รูปภาพ</th>
+                                <th>ชื่ออาหาร</th>
+                                <th width="120">ประเภท</th>
+                                <th width="100">ราคา</th>
+                                <th width="120">จัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% foods.forEach(food => { %>
+                                <tr class="table-row">
+                                    <td>
+                                        <div class="table-image-container">
+                                            <img src="/images/<%= food.image_url %>" 
+                                                 alt="<%= food.food_name %>" 
+                                                 class="table-image">
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="food-info">
+                                            <h4 class="food-title"><%= food.food_name %></h4>
+                                            <p class="food-desc"><%= food.description %></p>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="type-tag"><%= food.type_name %></span>
+                                    </td>
+                                    <td>
+                                        <span class="price-display">฿<%= food.price %></span>
+                                    </td>
+                                    <td>
+                                        <div class="action-group">
+                                            <a href="/food/<%= food.id %>/edit" 
+                                               class="action-btn edit">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <form action="/food/<%= food.id %>/delete" 
+                                                  method="POST" 
+                                                  style="display:inline;" 
+                                                  onsubmit="return confirm('คุณต้องการลบอาหารนี้หรือไม่?')">
+                                                <button type="submit" class="action-btn delete">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        <% } else { %>
+            <!-- Empty State -->
+            <div class="empty-state">
+                <div class="empty-illustration">
+                    <div class="empty-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="empty-content">
+                        <h2>ยังไม่มีอาหารในเมนู</h2>
+                        <p>เริ่มต้นสร้างเมนูอาหารของคุณกันเถอะ</p>
+                        <a href="/food/add" class="btn btn-primary btn-large">
+                            <i class="fas fa-plus"></i>
+                            เพิ่มอาหารแรก
+                        </a>
+                    </div>
+                </div>
+            </div>
+        <% } %>
+    </div>
+</div>
+
+<script>
+function toggleLayout() {
+    const gridLayout = document.querySelector('.food-grid');
+    const tableLayout = document.querySelector('.table-layout');
+    const toggleBtn = document.querySelector('.layout-toggle button');
+    
+    if (gridLayout.style.display === 'none') {
+        gridLayout.style.display = 'grid';
+        tableLayout.style.display = 'none';
+        toggleBtn.innerHTML = '<i class="fas fa-table"></i> สลับเป็นแสดงแบบตาราง';
+    } else {
+        gridLayout.style.display = 'none';
+        tableLayout.style.display = 'block';
+        toggleBtn.innerHTML = '<i class="fas fa-th"></i> สลับเป็นแสดงแบบการ์ด';
+    }
+}
+
+// Search enhancement
+document.querySelector('.search-input-modern').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        this.closest('form').submit();
+    }
+});
+
+// Image lazy loading fallback
+document.querySelectorAll('.food-image, .table-image').forEach(img => {
+    img.addEventListener('error', function() {
+        this.src = '/images/placeholder-food.png';
+        this.alt = 'ไม่พบรูปภาพ';
+    });
+});
+</script>
+
+<style>
+/* Modern styling for the new layout */
+.container-fluid {
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.page-header-modern {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 30px;
+    color: white;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.page-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.page-subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin: 5px 0 0 0;
+}
+
+.btn-add {
+    background: rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-add:hover {
+    background: white;
+    color: #667eea;
+    transform: translateY(-2px);
+}
+
+.search-filter-section {
+    margin-bottom: 30px;
+}
+
+.search-form-modern {
+    margin-bottom: 20px;
+}
+
+.search-input-group {
+    position: relative;
+    display: flex;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.input-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+    z-index: 2;
+}
+
+.search-input-modern {
+    flex: 1;
+    padding: 16px 16px 16px 50px;
+    border: 2px solid #e9ecef;
+    border-radius: 50px 0 0 50px;
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.search-input-modern:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.btn-search {
+    padding: 16px 32px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 0 50px 50px 0;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-search:hover {
+    background: #5a6fd8;
+}
+
+.search-results-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8f9fa;
+    padding: 12px 20px;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+.stats-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+}
+
+.stat-content h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+    color: #2d3748;
+}
+
+.stat-content p {
+    margin: 0;
+    color: #6c757d;
+}
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.food-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+}
+
+.food-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+.food-image-container {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.food-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.food-card:hover .food-image {
+    transform: scale(1.05);
+}
+
+.image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.food-card:hover .image-overlay {
+    opacity: 1;
+}
+
+.overlay-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.overlay-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.edit-btn {
+    background: #ffc107;
+}
+
+.delete-btn {
+    background: #dc3545;
+}
+
+.overlay-btn:hover {
+    transform: scale(1.1);
+}
+
+.food-content {
+    padding: 24px;
+}
+
+.food-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.food-name {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0;
+    color: #2d3748;
+}
+
+.food-type {
+    background: #e3f2fd;
+    color: #1976d2;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.food-description {
+    color: #6c757d;
+    margin: 0 0 20px 0;
+    line-height: 1.5;
+}
+
+.food-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.food-price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #28a745;
+}
+
+.currency {
+    font-size: 1rem;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.empty-icon {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 30px;
+    font-size: 48px;
+    color: white;
+}
+
+.empty-content h2 {
+    font-size: 2rem;
+    color: #2d3748;
+    margin-bottom: 12px;
+}
+
+.empty-content p {
+    font-size: 1.125rem;
+    color: #6c757d;
+    margin-bottom: 30px;
+}
+
+.btn-large {
+    padding: 16px 32px;
+    font-size: 1.125rem;
+    border-radius: 50px;
+}
+
+.layout-toggle {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.table-modern {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+}
+
+.table-modern th {
+    background: #f8f9fa;
+    padding: 20px;
+    font-weight: 600;
+    border: none;
+    color: #2d3748;
+}
+
+.table-modern td {
+    padding: 20px;
+    border: none;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.table-row:hover {
+    background: #f8f9fa;
+}
+
+.table-image-container {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.table-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.food-info {
+    margin: 0;
+}
+
+.food-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0 0 8px 0;
+    color: #2d3748;
+}
+
+.food-desc {
+    margin: 0;
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+.type-tag {
+    background: #e3f2fd;
+    color: #1976d2;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.price-display {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #28a745;
+}
+
+.action-group {
+    display: flex;
+    gap: 8px;
+}
+
+.action-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.action-btn.edit {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.action-btn.delete {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.action-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .page-title {
+        font-size: 2rem;
+    }
+    
+    .food-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .search-input-group {
+        flex-direction: column;
+    }
+    
+    .search-input-modern {
+        border-radius: 50px;
+        margin-bottom: 12px;
+    }
+    
+    .btn-search {
+        border-radius: 50px;
+    }
+    
+    .search-results-info {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+}
+</style>
+
+<%- include('../partials/footer') %>

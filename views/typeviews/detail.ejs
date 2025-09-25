@@ -1,0 +1,48 @@
+<%- include('../partials/header') %>
+
+<div class="detail-container">
+    <div class="detail-header">
+        <a href="/type" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> กลับสู่รายการ
+        </a>
+        <div class="detail-actions">
+            <a href="/type/<%= type.id %>/edit" class="btn btn-warning">
+                <i class="fas fa-edit"></i> แก้ไข
+            </a>
+            <form action="/type/<%= type.id %>/delete" method="POST" style="display:inline;" 
+                  onsubmit="return confirm('คุณต้องการลบประเภทนี้หรือไม่?\nอาหารในประเภทนี้จะไม่ถูกลบ')">
+                <button type="submit" class="btn btn-danger">
+                    <i class="fas fa-trash"></i> ลบ
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="type-info">
+        <h2><%= type.type_name %></h2>
+        <p class="type-description"><%= type.description || 'ไม่มีรายละเอียด' %></p>
+    </div>
+
+    <div class="foods-in-type">
+        <h3><i class="fas fa-hamburger"></i> อาหารในประเภทนี้</h3>
+        <% if (foods.length > 0) { %>
+            <div class="card-grid">
+                <% foods.forEach(food => { %>
+                    <div class="card">
+                        <img src="/images/<%= food.image_url %>" alt="<%= food.food_name %>" class="card-image">
+                        <div class="card-content">
+                            <h4><%= food.food_name %></h4>
+                            <p class="price">฿<%= food.price %></p>
+                            <a href="/food/<%= food.id %>" class="btn btn-primary btn-small">ดูรายละเอียด</a>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        <% } else { %>
+            <p class="no-data">ยังไม่มีอาหารในประเภทนี้</p>
+            <a href="/food/add" class="btn btn-success">เพิ่มอาหารใหม่</a>
+        <% } %>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>
